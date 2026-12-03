@@ -7,7 +7,6 @@ clang primepwn.c -o primepwn \
   $PREFIX/lib/libimobiledevice-glue-1.0.a \
   $PREFIX/lib/libplist-2.0.a \
   $PREFIX/lib/libusb-1.0.a \
-  -Wl,-Bstatic -lm -Wl,-Bdynamic \
-  -ldl \
+  -lm -ldl \
   -Wl,--no-as-needed \
   && strip primepwn
