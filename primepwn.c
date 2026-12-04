@@ -943,6 +943,8 @@ int nor_dump(irecv_client_t client, int save_backup) {
 }
 
 int main(int argc, char* argv[]) {
+	setvbuf(stdout, NULL, _IONBF, 0);
+	setvbuf(stderr, NULL, _IONBF, 0);
     if (argc >= 3 && strcmp(argv[argc - 2], "--ecid") == 0) {
         char *end = NULL;
         selected_ecid = strtoull(argv[argc - 1], &end, 0);
