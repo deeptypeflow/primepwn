@@ -215,7 +215,7 @@ static const uint32_t constants_574_4[] = {
 
 static uint64_t selected_ecid;
 
-int acquire_device(irecv_client_t *client) {
+/* int acquire_device(irecv_client_t *client) {
     irecv_error_t err;
 
     for (int i = 0; i < 5; i++) {
@@ -232,6 +232,23 @@ int acquire_device(irecv_client_t *client) {
         sleep(1);
     }
 
+    fprintf(stderr, "ERROR: %s\n", irecv_strerror(err));
+    return -1;
+} */
+
+int acquire_device(irecv_client_t *client) {
+    irecv_error_t err;
+    for (int i = 0; i < 5; i++) {
+        printf("Acquiring device handle.\n");
+        err = irecv_open_with_ecid(client, 0);
+        if (err == IRECV_E_UNSUPPORTED) {
+            fprintf(stderr, "ERROR: %s\n", irecv_strerror(err));
+            return -1;
+        } else if (err == IRECV_E_SUCCESS) {
+            return 0;
+        }
+        sleep(1);
+    }
     fprintf(stderr, "ERROR: %s\n", irecv_strerror(err));
     return -1;
 }
