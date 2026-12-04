@@ -418,7 +418,7 @@ int steaks4uce_exploit(irecv_client_t client) {
         return -1;
 
     devinfo = irecv_get_device_info(client);
-    char* p = strcasestr(devinfo->serial_string, "PWND:[steaks4uce]");
+    char* p = strcasestr(devinfo->serial_string, "PWND:[andra1n]");
     if (!p) {
         fprintf(stderr, "ERROR: Exploit failed. Device did not enter pwned DFU mode.\n");
         release_device(client);
@@ -510,7 +510,7 @@ int shatter_exploit(irecv_client_t client) {
         return -1;
 
     const struct irecv_device_info *devinfo = irecv_get_device_info(client);
-    char* p = strcasestr(devinfo->serial_string, "PWND:[SHAtter]");
+    char* p = strcasestr(devinfo->serial_string, "PWND:[andra1n]");
     if (!p) {
         fprintf(stderr, "ERROR: Exploit failed. Device did not enter pwned DFU mode.\n");
         release_device(client);
@@ -641,7 +641,7 @@ int limera1n_exploit(irecv_client_t client) {
         return -1;
 
     devinfo = irecv_get_device_info(client);
-    char* p = strcasestr(devinfo->serial_string, "PWND:[limera1n]");
+    char* p = strcasestr(devinfo->serial_string, "PWND:[andra1n]");
     if (!p) {
         fprintf(stderr, "ERROR: Exploit failed. Device did not enter pwned DFU mode.\n");
         release_device(client);
