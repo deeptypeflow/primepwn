@@ -11,6 +11,23 @@
 
 #if defined(_WIN32) || defined(_WIN64)
 
+#include <sys/syscall.h>
+#include <unistd.h>
+#include <errno.h>
+
+#ifndef __NR_memfd_create
+#define __NR_memfd_create 279
+#endif
+
+int memfd_create(const char *name, unsigned int flags) {
+    long ret = syscall(__NR_memfd_create, name, flags);
+    if (ret < 0) {
+        errno = -ret;
+        return -1;
+    }
+    return (int)ret;
+}
+
 static char *strcasestr_simple(const char *haystack, const char *needle) {
     if (!*needle) return (char *)haystack;
 
