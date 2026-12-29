@@ -6,6 +6,7 @@
 * Added patches for compilation and USB OTG communication in Termux (`arm64`) on rooted Android devices.
 * Disabled output buffering (`stdout`/`stderr`) so logs stream in real time when wrapped by external scripts/UI.
 * Changed the `PWND` string identifier to `andra1n` for use with **andra1n**.
+* `static_termux_compile.sh` applies `libirecovery-refresh-context.patch` to libirecovery so `libusb_open_with_ecid()` refreshes the libusb context/device list before opening; fixes reconnect after a USB port reset when the device re-enumerates with a new `/dev/bus/usb/...` devnum on Android.
 
 # Credits
 * **LukeZGD** — original author of `primepwn`

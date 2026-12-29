@@ -1,0 +1,18 @@
+diff --git a/src/libirecovery.c b/src/libirecovery.c
+index 406fb1a..ee3edc9 100644
+--- a/src/libirecovery.c
++++ b/src/libirecovery.c
+@@ -3152,6 +3152,13 @@ static irecv_error_t libusb_open_with_ecid(irecv_client_t* pclient, uint64_t eci
+ 	struct libusb_device_descriptor usb_descriptor;
+ 
+ 	*pclient = NULL;
++	/* refresh libusb context/device list on every open: after USB port reset the
++	   device re-enumerates with a new devnum, cached list points to the old node */
++	if (libirecovery_context) {
++		libusb_exit(libirecovery_context);
++		libirecovery_context = NULL;
++	}
++	libusb_init(&libirecovery_context);
+ 	int usb_device_count = libusb_get_device_list(libirecovery_context, &usb_device_list);
+ 	for (i = 0; i < usb_device_count; i++) {
+ 		usb_device = usb_device_list[i];
