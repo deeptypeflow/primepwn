@@ -976,6 +976,24 @@ int nor_dump(irecv_client_t client, int save_backup) {
     return 0;
 }
 
+static void print_banner(void) {
+    printf("=====================================\n");
+    printf("::\n");
+    printf(":: primepwn for andra1n\n");
+    printf(":: legacy bootrom exploits\n");
+    printf("::\n");
+    printf(":: ---- original ----\n");
+    printf(":: primepwn by LukeZGD\n");
+    printf(":: based on ipwndfu by axi0mX\n");
+    printf(":: steaks4uce - pod2g\n");
+    printf(":: SHAtter - pod2g, posixninja\n");
+    printf(":: limera1n - geohot\n");
+    printf("::\n");
+    printf(":: ---- with changes by ----\n");
+    printf(":: deeptypeflow\n");
+    printf("=====================================\n");
+}
+
 int main(int argc, char* argv[]) {
 	setvbuf(stdout, NULL, _IONBF, 0);
 	setvbuf(stderr, NULL, _IONBF, 0);
@@ -990,7 +1008,7 @@ int main(int argc, char* argv[]) {
     }
     int ret;
     int (*exploit_func)(irecv_client_t client) = NULL;
-    printf("*** primepwn by LukeZGD ***\n");
+    print_banner();
 
     irecv_client_t client = NULL;
     ret = acquire_device(&client);
